@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XXX — Neon</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 4px);
+    pointer-events: none; z-index: 200;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.88) 100%);
+    pointer-events: none; z-index: 199;
+  }
+
+  #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+  .scene {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+  }
+
+  .label-top {
+    font-size: clamp(0.8rem, 2vw, 1.1rem);
+    letter-spacing: 0.65em; color: #00b8ff;
+    opacity: 0; text-shadow: 0 0 14px #00b8ff;
+    animation: fadeUp 1s 0.2s ease forwards;
+  }
+
+  .logo-wrap { width: min(480px, 84vw); position: relative; }
+  .logo-wrap svg { width: 100%; height: auto; display: block; }
+
+  .b { fill: none; stroke: #00b8ff; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .r { fill: none; stroke: #ff4500; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+
+  .draw-path { stroke-dasharray: 3000; stroke-dashoffset: 3000; }
+  .draw-path.b { animation: drawB 1.8s ease forwards, glowPulseB 3s 2s ease-in-out infinite; }
+  .draw-path.r { animation: drawR 1.8s ease forwards, glowPulseR 3s 2s ease-in-out infinite; }
+  .d1 { animation-delay: 0.0s,  2s !important; }
+  .d2 { animation-delay: 0.25s, 2s !important; }
+  .d3 { animation-delay: 0.5s,  2s !important; }
+  .d4 { animation-delay: 0.75s, 2s !important; }
+  .d5 { animation-delay: 0.1s,  2s !important; }
+  .d6 { animation-delay: 0.35s, 2s !important; }
+  .d7 { animation-delay: 0.6s,  2s !important; }
+  .d8 { animation-delay: 0.85s, 2s !important; }
+
+  @keyframes drawB { to { stroke-dashoffset: 0; } }
+  @keyframes drawR { to { stroke-dashoffset: 0; } }
+  @keyframes glowPulseB {
+    0%,100% { filter: drop-shadow(0 0 4px #00b8ff) drop-shadow(0 0 14px rgba(0,184,255,0.6)); }
+    50%      { filter: drop-shadow(0 0 9px #00b8ff) drop-shadow(0 0 30px rgba(0,184,255,0.9)); }
+  }
+  @keyframes glowPulseR {
+    0%,100% { filter: drop-shadow(0 0 4px #ff4500) drop-shadow(0 0 14px rgba(255,69,0,0.6)); }
+    50%      { filter: drop-shadow(0 0 9px #ff4500) drop-shadow(0 0 30px rgba(255,69,0,0.9)); }
+  }
+
+  .logo-wrap { animation: glitchShift 9s steps(1) infinite; }
+  @keyframes glitchShift {
+    0%,88%,100% { transform: none; }
+    89%   { transform: translate(-4px,0) skewX(-1.5deg); }
+    89.5% { transform: translate(4px,0) skewX(1.5deg); }
+    90%   { transform: translate(-2px,1px); }
+    90.5% { transform: none; }
+    94%   { transform: translate(5px,-1px) skewX(-2deg); }
+    94.5% { transform: translate(-5px,1px) skewX(2deg); }
+    95%   { transform: none; }
+  }
+
+  .logo-r-ghost, .logo-b-ghost {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; opacity: 0;
+  }
+  .logo-r-ghost { animation: chromaR 9s steps(1) infinite; }
+  .logo-b-ghost { animation: chromaB 9s steps(1) infinite; }
+
+  @keyframes chromaR {
+    0%,88%,100% { opacity:0; transform:none; }
+    89%   { opacity:0.55; transform:translate(-7px,0); clip-path:polygon(0 20%,100% 20%,100% 45%,0 45%); }
+    89.5% { opacity:0.4;  transform:translate(7px,0);  clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%); }
+    90%   { opacity:0; }
+    94%   { opacity:0.6;  transform:translate(-9px,0); clip-path:polygon(0 10%,100% 10%,100% 35%,0 35%); }
+    94.5% { opacity:0; }
+  }
+  @keyframes chromaB {
+    0%,88%,100% { opacity:0; transform:none; }
+    89%   { opacity:0.5; transform:translate(7px,0);  clip-path:polygon(0 20%,100% 20%,100% 45%,0 45%); }
+    89.5% { opacity:0.4; transform:translate(-7px,0); clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%); }
+    90%   { opacity:0; }
+    94%   { opacity:0.55; transform:translate(9px,0); clip-path:polygon(0 10%,100% 10%,100% 35%,0 35%); }
+    94.5% { opacity:0; }
+  }
+
+  .grp-blue { animation: flickerB 11s 3s steps(1) infinite; }
+  .grp-red  { animation: flickerR 13s 5s steps(1) infinite; }
+  @keyframes flickerB {
+    0%,17%,19%,21%,23%,60%,100% { opacity:1; }
+    18%,22% { opacity:0.1; } 20% { opacity:0.7; } 61% { opacity:0.4; }
+  }
+  @keyframes flickerR {
+    0%,28%,30%,32%,70%,100% { opacity:1; }
+    29%,31% { opacity:0.1; } 71% { opacity:0.5; }
+  }
+
+  .noise-flash {
+    position: fixed; inset: 0; z-index: 198; opacity: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 150px; mix-blend-mode: screen;
+    animation: noiseFlash 9s steps(1) infinite;
+  }
+  @keyframes noiseFlash {
+    0%,88.8%,100% { opacity:0; } 89% { opacity:0.1; } 89.3% { opacity:0; }
+    94.2% { opacity:0.13; } 94.5% { opacity:0; }
+  }
+
+
+  .divider {
+    width: min(440px, 82vw); height: 1px;
+    background: linear-gradient(90deg, transparent, #00b8ff 30%, #ff4500 70%, transparent);
+    box-shadow: 0 0 10px #00b8ff, 0 0 10px #ff4500;
+    opacity: 0; animation: fadeUp 1s 2.2s ease forwards;
+  }
+
+  .label-bottom {
+    font-size: clamp(1.3rem, 4.2vw, 2.7rem);
+    letter-spacing: 0.36em;
+    background: linear-gradient(90deg, #00b8ff 0%, #fff 50%, #ff4500 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    filter: drop-shadow(0 0 8px rgba(0,184,255,0.5)) drop-shadow(0 0 8px rgba(255,69,0,0.5));
+    opacity: 0; animation: fadeUp 1s 2.4s ease forwards;
+  }
+  .time-label {
+    font-size: 0.6rem; letter-spacing: 0.2em;
+    color: rgba(0,184,255,0.5); white-space: nowrap;
+    min-width: 70px; text-align: right;
+  }
+
+  .track-name {
+    font-size: 0.62rem; letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.35);
+    opacity: 0; animation: fadeUp 1s 3s ease forwards;
+  }
+
+  .corner { position: fixed; width: 50px; height: 50px; border-style: solid; opacity: 0.38; z-index: 10; }
+  .tl { top:20px; left:20px;   border-color:#00b8ff; border-width:1px 0 0 1px; }
+  .tr { top:20px; right:20px;  border-color:#ff4500; border-width:1px 1px 0 0; }
+  .bl { bottom:20px; left:20px;  border-color:#00b8ff; border-width:0 0 1px 1px; }
+  .br { bottom:20px; right:20px; border-color:#ff4500; border-width:0 1px 1px 0; }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="noise-flash"></div>
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+
+<div class="scene">
+  <div class="label-top">Kynx</div>
+
+  <div class="logo-wrap">
+    <svg class="logo-r-ghost" viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+      <g style="fill:none;stroke:#ff4500;stroke-width:3;stroke-linejoin:round;">
+        <path d="M440,60 L280,260 L440,460 L400,460 L260,280 L260,240 L400,60 Z"/>
+        <path d="M390,60 L250,240 L250,280 L370,460 L340,460 L240,300 L240,220 L350,60 Z"/>
+      </g>
+    </svg>
+    <svg class="logo-b-ghost" viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+      <g style="fill:none;stroke:#00b8ff;stroke-width:3;stroke-linejoin:round;">
+        <path d="M60,60 L220,260 L60,460 L100,460 L240,280 L240,240 L100,60 Z"/>
+        <path d="M110,60 L250,240 L250,280 L130,460 L160,460 L260,300 L260,220 L150,60 Z"/>
+      </g>
+    </svg>
+    <svg viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg">
+      <g class="grp-blue">
+        <path class="b draw-path d1" d="M60,60 L220,260 L60,460 L100,460 L240,280 L240,240 L100,60 Z"/>
+        <path class="b draw-path d2" d="M110,60 L250,240 L250,280 L130,460 L160,460 L260,300 L260,220 L150,60 Z"/>
+        <path class="b draw-path d3" d="M210,200 L250,150 L290,200 L250,250 Z"/>
+        <path class="b draw-path d4" d="M210,270 L250,320 L290,270 L250,220 Z"/>
+      </g>
+      <g class="grp-red">
+        <path class="r draw-path d5" d="M440,60 L280,260 L440,460 L400,460 L260,280 L260,240 L400,60 Z"/>
+        <path class="r draw-path d6" d="M400,55 L478,0"/>
+        <path class="r draw-path d7" d="M425,40 L495,0"/>
+        <path class="r draw-path d8" d="M390,60 L250,240 L250,280 L370,460 L340,460 L240,300 L240,220 L350,60 Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="divider"></div>
+  <div class="label-bottom">YY</div>
+  </div>
+
+</div>
+
+<script>
+drawParticles();
+
+// random flicker burst
+setInterval(() => {
+  const svg = document.querySelector('.logo-wrap > svg:last-child');
+  let i=0, flicks=Math.floor(Math.random()*4)+2;
+  const t = setInterval(()=>{
+    svg.style.opacity = i%2===0 ? (Math.random()*0.2+0.05).toString() : '1';
+    i++; if(i>flicks*2){ svg.style.opacity='1'; clearInterval(t); }
+  }, 55);
+}, 4000+Math.random()*3000);
+
+</script>
+</body>
+</html>

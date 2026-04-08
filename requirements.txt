@@ -1,0 +1,7 @@
+discord.py
+flask
+python-dotenv
+requests
+aiohttp
+urllib3
+psycopg2-binary

@@ -1,0 +1,56 @@
+2026-03-24 16:37:56,920 INFO 127.0.0.1 - - [24/Mar/2026 16:37:56] "GET /get_commands HTTP/1.1" 200 -
+2026-03-24 16:38:00,400 INFO 127.0.0.1 - - [24/Mar/2026 16:38:00] "GET /get_commands HTTP/1.1" 200 -
+2026-03-24 16:38:01,853 INFO 127.0.0.1 - - [24/Mar/2026 16:38:01] "POST /update_players HTTP/1.1" 200 -
+2026-03-24 16:38:04,307 INFO 127.0.0.1 - - [24/Mar/2026 16:38:04] "GET /get_commands HTTP/1.1" 200 -
+2026-03-24 16:38:07,775 INFO 127.0.0.1 - - [24/Mar/2026 16:38:07] "GET /get_commands HTTP/1.1" 200 -
+2026-03-24 16:38:08,206 INFO 127.0.0.1 - - [24/Mar/2026 16:38:08] "POST /update_players HTTP/1.1" 200 -
+2026-03-24 16:38:09 ERROR    discord.app_commands.tree Ignoring exception in command 'shutdown'
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/app_commands/commands.py", line 859, in _do_call
+    return await self._callback(interaction, **params)  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/bot.py", line 1604, in cmd_shutdown
+    await i.response.send_message(embed=em,view=ConfirmActionView("shutdown","","","",i.user))
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/interactions.py", line 1051, in send_message
+    response = await adapter.create_interaction_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/webhook/async_.py", line 224, in request
+    raise NotFound(response, data)
+discord.errors.NotFound: 404 Not Found (error code: 10062): Unknown interaction
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/app_commands/tree.py", line 1297, in _call
+    await command._invoke_with_namespace(interaction, namespace)
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/app_commands/commands.py", line 884, in _invoke_with_namespace
+    return await self._do_call(interaction, transformed_values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/app_commands/commands.py", line 877, in _do_call
+    raise CommandInvokeError(self, e) from e
+discord.app_commands.errors.CommandInvokeError: Command 'shutdown' raised an exception: NotFound: 404 Not Found (error code: 10062): Unknown interaction
+2026-03-24 16:38:09,331 ERROR Ignoring exception in command 'shutdown'
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/app_commands/commands.py", line 859, in _do_call
+    return await self._callback(interaction, **params)  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/bot.py", line 1604, in cmd_shutdown
+    await i.response.send_message(embed=em,view=ConfirmActionView("shutdown","","","",i.user))
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/interactions.py", line 1051, in send_message
+    response = await adapter.create_interaction_response(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/webhook/async_.py", line 224, in request
+    raise NotFound(response, data)
+discord.errors.NotFound: 404 Not Found (error code: 10062): Unknown interaction
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/app_commands/tree.py", line 1297, in _call
+    await command._invoke_with_namespace(interaction, namespace)
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/app_commands/commands.py", line 884, in _invoke_with_namespace
+    return await self._do_call(interaction, transformed_values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/discord/app_commands/commands.py", line 877, in _do_call
+    raise CommandInvokeError(self, e) from e
+discord.app_commands.errors.CommandInvokeError: Command 'shutdown' raised an exception: NotFound: 404 Not Found (error code: 10062): Unknown interaction

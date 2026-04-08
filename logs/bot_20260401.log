@@ -1,0 +1,52 @@
+2026-04-01 17:07:40,082 WARNING PyNaCl is not installed, voice will NOT be supported
+2026-04-01 17:07:40,100 WARNING Privileged message content intent is missing, commands may not work as expected.
+2026-04-01 17:07:40,100 INFO logging in using static token
+2026-04-01 17:07:40,890 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.31.83.130:5000
+2026-04-01 17:07:40,890 INFO [33mPress CTRL+C to quit[0m
+2026-04-01 17:07:41,721 INFO Shard ID None has connected to Gateway (Session ID: fffcbd7ee56569d9bdf8c4adc2701c27).
+2026-04-01 17:07:43,725 INFO Kynx SS v11.5.0 online as kynyy.zeto#4136
+2026-04-01 17:07:43,799 INFO 127.0.0.1 - - [01/Apr/2026 17:07:43] "GET /get_blacklist HTTP/1.1" 200 -
+2026-04-01 17:07:43,830 INFO 127.0.0.1 - - [01/Apr/2026 17:07:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:07:43,877 INFO 127.0.0.1 - - [01/Apr/2026 17:07:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:07:46,104 INFO Synced 54 slash commands
+2026-04-01 17:07:50,938 INFO 127.0.0.1 - - [01/Apr/2026 17:07:50] "GET / HTTP/1.1" 200 -
+2026-04-01 17:07:54,039 INFO 127.0.0.1 - - [01/Apr/2026 17:07:54] "HEAD / HTTP/1.1" 200 -
+2026-04-01 17:08:43,863 INFO 127.0.0.1 - - [01/Apr/2026 17:08:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:08:43,903 INFO 127.0.0.1 - - [01/Apr/2026 17:08:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:09:43,890 INFO 127.0.0.1 - - [01/Apr/2026 17:09:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:09:43,940 INFO 127.0.0.1 - - [01/Apr/2026 17:09:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:10:43,866 INFO 127.0.0.1 - - [01/Apr/2026 17:10:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:10:43,908 INFO 127.0.0.1 - - [01/Apr/2026 17:10:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:11:43,886 INFO 127.0.0.1 - - [01/Apr/2026 17:11:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:11:43,924 INFO 127.0.0.1 - - [01/Apr/2026 17:11:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:12:43,854 INFO 127.0.0.1 - - [01/Apr/2026 17:12:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:12:43,902 INFO 127.0.0.1 - - [01/Apr/2026 17:12:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:12:46,050 INFO 127.0.0.1 - - [01/Apr/2026 17:12:46] "GET / HTTP/1.1" 200 -
+2026-04-01 17:12:58,778 INFO 127.0.0.1 - - [01/Apr/2026 17:12:58] "HEAD / HTTP/1.1" 200 -
+2026-04-01 17:13:43,881 INFO 127.0.0.1 - - [01/Apr/2026 17:13:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:13:43,930 INFO 127.0.0.1 - - [01/Apr/2026 17:13:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:14:43,855 INFO 127.0.0.1 - - [01/Apr/2026 17:14:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:14:43,902 INFO 127.0.0.1 - - [01/Apr/2026 17:14:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:15:43,879 INFO 127.0.0.1 - - [01/Apr/2026 17:15:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:15:43,928 INFO 127.0.0.1 - - [01/Apr/2026 17:15:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:16:43,849 INFO 127.0.0.1 - - [01/Apr/2026 17:16:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:16:43,889 INFO 127.0.0.1 - - [01/Apr/2026 17:16:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:17:43,875 INFO 127.0.0.1 - - [01/Apr/2026 17:17:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:17:43,913 INFO 127.0.0.1 - - [01/Apr/2026 17:17:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:18:05,539 INFO 127.0.0.1 - - [01/Apr/2026 17:18:05] "HEAD / HTTP/1.1" 200 -
+2026-04-01 17:18:43,853 INFO 127.0.0.1 - - [01/Apr/2026 17:18:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:18:43,899 INFO 127.0.0.1 - - [01/Apr/2026 17:18:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:19:43,866 INFO 127.0.0.1 - - [01/Apr/2026 17:19:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:19:43,903 INFO 127.0.0.1 - - [01/Apr/2026 17:19:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:20:43,883 INFO 127.0.0.1 - - [01/Apr/2026 17:20:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:20:43,923 INFO 127.0.0.1 - - [01/Apr/2026 17:20:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:21:43,860 INFO 127.0.0.1 - - [01/Apr/2026 17:21:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:21:43,901 INFO 127.0.0.1 - - [01/Apr/2026 17:21:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:22:43,887 INFO 127.0.0.1 - - [01/Apr/2026 17:22:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:22:43,929 INFO 127.0.0.1 - - [01/Apr/2026 17:22:43] "GET /get_bans HTTP/1.1" 200 -
+2026-04-01 17:23:10,884 INFO 127.0.0.1 - - [01/Apr/2026 17:23:10] "HEAD / HTTP/1.1" 200 -
+2026-04-01 17:23:43,859 INFO 127.0.0.1 - - [01/Apr/2026 17:23:43] "GET /get_players HTTP/1.1" 200 -
+2026-04-01 17:23:43,899 INFO 127.0.0.1 - - [01/Apr/2026 17:23:43] "GET /get_bans HTTP/1.1" 200 -
